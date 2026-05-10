@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Some Beautiful Memories I Have ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg,
+                    #ffd1dc 0%,
+                    #e6e6fa 25%,
+                    #ffefd5 50%,
+                    #e6e6fa 75%,
+                    #ffd1dc 100%);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            color: #4a4a4a;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Enhanced Sparkle Effect */
+        .magic-sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: white;
+            animation: twinkle var(--duration, 4s) ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+        }
+
+        /* Generate 50 sparkles with different positions and animations */
+        .magic-sparkles::before,
+        .magic-sparkles::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: sparkleLayer 8s linear infinite;
+            opacity: 0.5;
+        }
+
+        .magic-sparkles::after {
+            animation-delay: -4s;
+            transform: rotate(45deg);
+        }
+
+        @keyframes sparkleLayer {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-50px);
+            }
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 105, 180, 0.6);
+            animation: floatHeart var(--float-duration, 6s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translate(0, 100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(var(--translate-x, 0), -100vh) rotate(360deg);
+            }
+        }
+
+        /* Welcome Section */
+        .welcome {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .welcome h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff69b4;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeInScale 2s ease;
+        }
+
+        .welcome p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 1.5rem auto;
+            line-height: 1.6;
+            animation: fadeIn 2s ease 0.5s both;
+        }
+
+        /* Enhanced Memory Cards */
+        .memory-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            z-index: 3;
+            position: relative;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .memory-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .memory-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            transition: transform 0.5s ease;
+        }
+
+        .memory-card:hover .memory-img {
+            transform: scale(1.05);
+        }
+
+        .memory-date {
+            font-family: 'Dancing Script', cursive;
+            color: #ff69b4;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .memory-caption {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #666;
+        }
+
+        .wish-section {
+            max-width: 1100px;
+            margin: 1rem auto 0;
+            padding: 3.5rem 2rem;
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.12);
+            text-align: center;
+            position: relative;
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        .wish-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at top, rgba(255, 255, 255, 0.7), transparent 45%),
+                radial-gradient(circle at bottom right, rgba(255, 182, 193, 0.35), transparent 35%);
+            pointer-events: none;
+        }
+
+        .wish-kicker {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: #ff7aa5;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wish-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wish-copy {
+            max-width: 720px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cake-scene {
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wish-confetti {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 22px;
+            border-radius: 999px;
+            background: var(--piece-color, #ff69b4);
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(0deg);
+            animation: confettiBurst 1.8s ease-out forwards;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes confettiBurst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(0.8);
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translate(var(--x, 0), var(--y, -180px)) rotate(var(--r, 180deg)) scale(1.1);
+            }
+        }
+
+        .cake-button {
+            width: min(320px, 88vw);
+            min-height: 310px;
+            padding: 0;
+            border: none;
+            background: none;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cake-button:focus-visible {
+            outline: 3px solid rgba(255, 105, 180, 0.35);
+            outline-offset: 8px;
+            border-radius: 24px;
+        }
+
+        .cake-button:hover .cake {
+            transform: translateX(-50%) translateY(-6px);
+        }
+
+        .cake-glow {
+            position: absolute;
+            inset: 44px 20px 54px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.82) 0%, rgba(255, 182, 193, 0.46) 45%, transparent 74%);
+            filter: blur(12px);
+            animation: cakeGlow 3.8s ease-in-out infinite;
+        }
+
+        @keyframes cakeGlow {
+            0%,
+            100% {
+                opacity: 0.75;
+                transform: scale(0.96);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
+
+        .cake {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 280px;
+            height: 270px;
+            transform: translateX(-50%);
+            transition: transform 0.35s ease;
+        }
+
+        .cake-plate {
+            position: absolute;
+            left: 50%;
+            bottom: 22px;
+            width: 270px;
+            height: 28px;
+            transform: translateX(-50%);
+            border-radius: 999px;
+            background: linear-gradient(180deg, #fff9fd 0%, #ffd5e9 100%);
+            box-shadow: 0 14px 28px rgba(212, 97, 154, 0.18);
+        }
+
+        .cake-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 22px;
+            box-shadow: inset 0 -10px 18px rgba(214, 56, 128, 0.18);
+        }
+
+        .cake-layer::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 18px;
+            background: linear-gradient(180deg, #fff9fd 0%, #ffe4f1 100%);
+            border-radius: 18px 18px 14px 14px;
+        }
+
+        .cake-layer::after {
+            content: '';
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            top: 16px;
+            height: 12px;
+            background:
+                radial-gradient(circle at 8px 6px, #ffd166 0 26%, transparent 27%),
+                radial-gradient(circle at 36px 6px, #7dd3fc 0 26%, transparent 27%),
+                radial-gradient(circle at 64px 6px, #f472b6 0 26%, transparent 27%),
+                radial-gradient(circle at 92px 6px, #86efac 0 26%, transparent 27%),
+                radial-gradient(circle at 120px 6px, #c084fc 0 26%, transparent 27%);
+            opacity: 0.92;
+        }
+
+        .cake-layer-bottom {
+            width: 232px;
+            height: 76px;
+            bottom: 44px;
+            background: linear-gradient(180deg, #ffbad3 0%, #ff8fba 100%);
+        }
+
+        .cake-layer-middle {
+            width: 188px;
+            height: 64px;
+            bottom: 108px;
+            background: linear-gradient(180deg, #ffc7de 0%, #ff9bc5 100%);
+        }
+
+        .cake-layer-top {
+            width: 144px;
+            height: 56px;
+            bottom: 164px;
+            background: linear-gradient(180deg, #ffd8e8 0%, #ffadd0 100%);
+        }
+
+        .cake-candle {
+            position: absolute;
+            bottom: 214px;
+            width: 16px;
+            height: 56px;
+            border-radius: 10px 10px 4px 4px;
+            background: repeating-linear-gradient(45deg, #ff7fb4 0 8px, #fff9fd 8px 16px);
+            box-shadow: 0 8px 14px rgba(255, 105, 180, 0.18);
+        }
+
+        .cake-candle::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: -12px;
+            width: 2px;
+            height: 13px;
+            background: #5b4b52;
+            transform: translateX(-50%);
+        }
+
+        .cake-candle-one {
+            left: 84px;
+        }
+
+        .cake-candle-two {
+            left: 132px;
+        }
+
+        .cake-candle-three {
+            left: 180px;
+        }
+
+        .flame {
+            position: absolute;
+            left: 50%;
+            top: -34px;
+            width: 18px;
+            height: 28px;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 42% 42%;
+            background: radial-gradient(circle at 50% 70%, #fff8be 0 28%, #ffb347 45%, #ff6a00 72%, transparent 73%);
+            filter: drop-shadow(0 0 12px rgba(255, 174, 0, 0.92));
+            transform-origin: center bottom;
+            animation: flicker 0.16s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: translateX(-50%) scale(1) rotate(-2deg);
+            }
+
+            100% {
+                transform: translateX(-50%) scale(1.08) rotate(2deg);
+            }
+        }
+
+        .smoke {
+            position: absolute;
+            left: 50%;
+            top: -16px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            filter: blur(1px);
+            opacity: 0;
+            transform: translate(-50%, 0) scale(0.4);
+        }
+
+        .cake-note,
+        .wish-status {
+            max-width: 420px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .cake-note {
+            color: #71576d;
+        }
+
+        .wish-status {
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: #c45588;
+            min-height: 1.8em;
+        }
+
+        .candles-out .flame {
+            opacity: 0;
+            animation: none;
+            transform: translateX(-50%) translateY(10px) scale(0.3);
+        }
+
+        .candles-out .smoke {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        .candles-out .cake-glow {
+            opacity: 0.4;
+        }
+
+        @keyframes smokeRise {
+            0% {
+                opacity: 0.8;
+                transform: translate(-50%, 0) scale(0.4);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -52px) scale(1.7);
+            }
+        }
+
+        /* Final Message Section */
+        .final-message {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            margin-top: 3rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .final-message h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 2rem;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .final-message p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .goodbye-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #ff69b4, #da70d6);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .goodbye-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Generate Hearts */
+        .js-generate-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff69b4, #da70d6);
+            border-radius: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .welcome h1 {
+                font-size: 3rem;
+            }
+
+            .memory-container {
+                grid-template-columns: 1fr;
+            }
+
+            .wish-section {
+                margin: 1rem;
+                padding: 2.75rem 1.2rem;
+            }
+
+            .wish-section h2 {
+                font-size: 2.45rem;
+            }
+
+            .wish-copy {
+                font-size: 1rem;
+            }
+
+            .cake-scene {
+                min-height: 380px;
+            }
+
+            .cake-button {
+                width: min(290px, 100%);
+            }
+
+            .final-message h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="magic-sparkles"></div>
+    <div class="floating-hearts">
+        <!-- Hearts will be generated via CSS -->
+        <div class="heart" style="--float-duration: 6s; --delay: 0s; --translate-x: 20px;">💝</div>
+        <div class="heart" style="--float-duration: 8s; --delay: 1s; --translate-x: -30px;">💖</div>
+        <div class="heart" style="--float-duration: 7s; --delay: 2s; --translate-x: 40px;">💗</div>
+        <div class="heart" style="--float-duration: 9s; --delay: 3s; --translate-x: -20px;">💓</div>
+        <div class="heart" style="--float-duration: 5s; --delay: 4s; --translate-x: 30px;">💕</div>
+    </div>
+
+    <section class="welcome">
+        <h1>Our Beautiful Moments Together</h1>
+        <p>Every moment spent with you has been magical. Let's cherish these precious memories ...</p>
+    </section>
+
+    <div class="memory-container">
+        <div class="memory-card">
+            <img src="./d1.png" alt="First Date" class="memory-img">
+            <div class="memory-date">Her Smile Says It All</div>
+            <div class="memory-caption">You're truly one of the sweetest girls I know, and I feel lucky to have a love
+                like you.❤️</div>
+        </div>
+        <div class="memory-card">
+            <img src="./d2.png" alt="Beach Day" class="memory-img">
+            <div class="memory-date">Together Vibes</div>
+            <div class="memory-caption">May your journey ahead be filled with happiness, success, and endless (baki mujaa beee kiss chaiyaa)
+                smiles.😊💕</div>
+        </div>
+        <div class="memory-card">
+            <img src="./d3.png" alt="Movie Night" class="memory-img">
+            <div class="memory-date">Pretty Soul</div>
+            <div class="memory-caption">Keep being the amazing person you are—you make every moment brighter.🌸💖</div>
+        </div>
+
+    </div>
+
+    <section class="wish-section" id="birthday-cake">
+        <p class="wish-kicker">One More Surprise</p>
+        <h2>Make a Birthday Wish</h2>
+        <p class="wish-copy">The memories stay, the photos stay, and the celebration keeps going. Tap the cake to blow out the candles and make the page feel alive.</p>
+
+        <div class="cake-scene">
+            <div class="wish-confetti" aria-hidden="true"></div>
+            <button class="cake-button" type="button" aria-pressed="false" aria-label="Blow out the birthday candles">
+                <span class="cake-glow"></span>
+                <span class="cake">
+                    <span class="cake-candle cake-candle-one">
+                        <span class="flame"></span>
+                        <span class="smoke"></span>
+                    </span>
+                    <span class="cake-candle cake-candle-two">
+                        <span class="flame"></span>
+                        <span class="smoke"></span>
+                    </span>
+                    <span class="cake-candle cake-candle-three">
+                        <span class="flame"></span>
+                        <span class="smoke"></span>
+                    </span>
+                    <span class="cake-layer cake-layer-top"></span>
+                    <span class="cake-layer cake-layer-middle"></span>
+                    <span class="cake-layer cake-layer-bottom"></span>
+                    <span class="cake-plate"></span>
+                </span>
+            </button>
+            <p class="cake-note">Tap the cake to blow out the candles.</p>
+            <p class="wish-status" aria-live="polite">The candles are glowing and ready for a wish.</p>
+        </div>
+    </section>
+
+    <section class="final-message">
+        <h2>Thank You for the Memories</h2>
+        <p>Every laugh, every chat, and every moment we’ve shared has been truly special for me .💫<br>
+            I’m so grateful for the bond we have, and for the positivity you always bring into my life.<br>
+            On your birthday, I just wish for endless happiness, love, and success to come your way.🌸</p>
+        <p>You deserve all the joy in the world—keep shining and spreading your beautiful energy.✨</p>
+        <a href="#birthday-cake" class="goodbye-btn"> isko click kroo or wish batana mujaaa 💝</a>
+    </section>
+    <script>
+        const cakeSection = document.getElementById('birthday-cake');
+        const cakeButton = cakeSection.querySelector('.cake-button');
+        const cakeNote = cakeSection.querySelector('.cake-note');
+        const wishStatus = cakeSection.querySelector('.wish-status');
+        const confettiHost = cakeSection.querySelector('.wish-confetti');
+        const confettiColors = ['#ff7aa5', '#ffd166', '#7dd3fc', '#c084fc', '#86efac', '#ffffff'];
+        let candlesOut = false;
+
+        function launchConfetti() {
+            confettiHost.innerHTML = '';
+
+            for (let index = 0; index < 28; index += 1) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.style.setProperty('--piece-color', confettiColors[index % confettiColors.length]);
+                piece.style.setProperty('--x', `${(Math.random() - 0.5) * 320}px`);
+                piece.style.setProperty('--y', `${-140 - Math.random() * 180}px`);
+                piece.style.setProperty('--r', `${Math.round((Math.random() - 0.5) * 720)}deg`);
+                piece.style.setProperty('--delay', `${Math.random() * 0.25}s`);
+                piece.style.left = `${20 + Math.random() * 60}%`;
+                piece.style.top = `${45 + Math.random() * 20}%`;
+                confettiHost.appendChild(piece);
+            }
+
+            window.setTimeout(() => {
+                confettiHost.innerHTML = '';
+            }, 2200);
+        }
+
+        cakeButton.addEventListener('click', () => {
+            candlesOut = !candlesOut;
+            cakeSection.classList.toggle('candles-out', candlesOut);
+            cakeButton.setAttribute('aria-pressed', String(candlesOut));
+
+            if (candlesOut) {
+                cakeNote.textContent = 'Tap again to light them up for another wish.';
+                wishStatus.textContent = 'Wish made. The candles are out and the celebration is glowing.';
+                launchConfetti();
+                return;
+            }
+
+            cakeNote.textContent = 'Tap the cake to blow out the candles.';
+            wishStatus.textContent = 'The candles are glowing and ready for another wish.';
+        });
+    </script>
+</body>
+
+</html>
